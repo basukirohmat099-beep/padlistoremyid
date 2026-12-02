@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alam Nusantara · interaktif</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(145deg, #f7f3e9 0%, #e8e0d0 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      max-width: 1100px;
+      width: 100%;
+      border-radius: 2.5rem;
+      box-shadow: 0 25px 40px -12px rgba(0, 20, 10, 0.35),
+                  0 2px 10px 0 rgba(255, 255, 255, 0.6) inset;
+      padding: 2rem 2rem 2.5rem;
+      border: 1px solid rgba(255, 255, 240, 0.8);
+      transition: transform 0.2s ease;
+    }
+
+    h1 {
+      font-size: 2.6rem;
+      font-weight: 700;
+      color: #1e3a2f;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.25rem;
+      line-height: 1.2;
+      text-shadow: 0 2px 5px rgba(200, 220, 180, 0.5);
+    }
+
+    h1 span {
+      font-weight: 400;
+      font-size: 2rem;
+      color: #6b8c6b;
+    }
+
+    .subhead {
+      font-size: 1.1rem;
+      color: #3d5a4b;
+      margin-bottom: 1.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-left: 5px solid #8fbc8f;
+      padding-left: 1rem;
+      font-weight: 500;
+    }
+
+    /* GALERI GAMBAR (SVG + inline ilustrasi) */
+    .galeri {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.4rem;
+      justify-content: center;
+      margin: 2.2rem 0 1.8rem;
+    }
+
+    .gambar-item {
+      flex: 1 1 200px;
+      max-width: 240px;
+      background: #fefef7;
+      border-radius: 2rem;
+      padding: 0.8rem 0.8rem 0.2rem;
+      box-shadow: 0 10px 18px -8px rgba(40, 60, 30, 0.3),
+                  0 0 0 1px rgba(220, 230, 200, 0.8);
+      transition: all 0.25s ease;
+      cursor: pointer;
+      border: 1px solid #e2e8d5;
+    }
+
+    .gambar-item:hover {
+      transform: translateY(-6px) scale(1.01);
+      box-shadow: 0 20px 25px -10px rgba(30, 70, 20, 0.4),
+                  0 0 0 1px #bcd0a8;
+      background: #ffffff;
+    }
+
+    .gambar-item svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 1.4rem;
+      background: #e6f0e0;
+    }
+
+    .caption {
+      text-align: center;
+      font-weight: 600;
+      padding: 0.7rem 0.2rem 0.5rem;
+      color: #2b4d3a;
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
+    }
+
+    /* INFO INTERAKTIF */
+    .info-panel {
+      background: #eaf3e4;
+      border-radius: 2rem;
+      padding: 1.6rem 2rem;
+      margin: 1.8rem 0 1.2rem;
+      border: 1px solid #cbdcc0;
+      box-shadow: inset 0 1px 6px #ffffffcc, 0 6px 12px -6px #a0b89a;
+      transition: background 0.3s;
+    }
+
+    .info-panel p {
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #1e3d2e;
+      line-height: 1.5;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    #pesanInteraktif {
+      font-weight: 700;
+      color: #1d5e3a;
+      background: #ffffffd0;
+      padding: 0.25rem 1.2rem;
+      border-radius: 3rem;
+      display: inline-block;
+      border: 1px solid #b1cfaa;
+      box-shadow: 0 2px 6px #b0c8a8;
+      transition: all 0.2s;
+    }
+
+    .tombol-aksi {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin: 1.8rem 0 0.8rem;
+    }
+
+    button {
+      background: #558b6e;
+      border: none;
+      color: white;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 0.85rem 2.2rem;
+      border-radius: 3rem;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #2e4e3b, 0 10px 18px -8px #2d4b2d;
+      transition: all 0.08s linear;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1px solid #7aa88b;
+      letter-spacing: 0.3px;
+    }
+
+    button:active {
+      transform: translateY(5px);
+      box-shadow: 0 1px 0 #2e4e3b, 0 8px 16px -6px #1f3a1f;
+    }
+
+    button:focus-visible {
+      outline: 3px solid #c7e0b0;
+      outline-offset: 3px;
+    }
+
+    .counter-badge {
+      background: #2e4e3b;
+      padding: 0.25rem 0.9rem;
+      border-radius: 2rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-left: 0.5rem;
+      color: #f5ffe0;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2.5rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #486b52;
+      border-top: 1px dashed #b8cdae;
+      padding-top: 1.5rem;
+    }
+
+    /* SVG responsif & bagus */
+    @media (max-width: 600px) {
+      .card {
+        padding: 1.5rem 1rem;
+      }
+      h1 {
+        font-size: 1.9rem;
+      }
+      .subhead {
+        font-size: 0.95rem;
+      }
+      .info-panel {
+        padding: 1.2rem;
+      }
+      .info-panel p {
+        font-size: 1rem;
+        justify-content: center;
+      }
+      button {
+        padding: 0.8rem 1.5rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>
+      🌿 Alam Nusantara
+      <span>·  interaktif</span>
+    </h1>
+    <div class="subhead">
+      <span>✨</span> Jelajahi keindahan lewat gambar & sentuhan
+    </div>
+
+    <!-- GALERI GAMBAR (tiga ilustrasi SVG bertema alam) -->
+    <div class="galeri">
+      <!-- Gambar 1: Gunung & Danau -->
+      <div class="gambar-item" data-nama="Gunung & Danau" data-pesan="Danau tenang di kaki gunung, udara segar pegunungan!">
+        <svg viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg">
+          <rect width="200" height="140" fill="#cbe0f0" rx="12" />
+          <!-- langit gradasi -->
+          <linearGradient id="gradLangit1" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#b8d8f0" />
+            <stop offset="100%" stop-color="#eaf4fc" />
+          </linearGradient>
+          <rect width="200" height="140" fill="url(#gradLangit1)" rx="12" />
+          <!-- matahari -->
+          <circle cx="160" cy="35" r="18" fill="#FFE68F" opacity="0.9" />
+          <!-- awan -->
+          <ellipse cx="50" cy="40" rx="30" ry="12" fill="#ffffffd0" />
+          <ellipse cx="75" cy="32" rx="22" ry="10" fill="#ffffffb0" />
+          <ellipse cx="30" cy="30" rx="15" ry="8" fill="#ffffffb0" />
+          <!-- gunung utama -->
+          <polygon points="40,100 90,30 140,100" fill="#5f7d5b" />
+          <polygon points="70,100 110,48 150,100" fill="#4f6b4a" />
+          <!-- puncak salju -->
+          <polygon points="83,48 90,30 97,48 90,55" fill="#f0f8ff" />
+          <!-- danau -->
+          <ellipse cx="100" cy="112" rx="70" ry="20" fill="#9ac0d0" opacity="0.8" />
+          <ellipse cx="100" cy="112" rx="55" ry="13" fill="#b0d4e8" opacity="0.9" />
+          <!-- riak air -->
+          <path d="M60 112 Q80 118, 100 112 Q120 106, 140 112" stroke="#e0f0ff" stroke-width="2" fill="none" opacity="0.8" />
+          <path d="M80 118 Q100 124, 120 118" stroke="#e0f0ff" stroke-width="1.5" fill="none" opacity="0.7" />
+        </svg>
+        <div class="caption">🏔️ Gunung & Danau</div>
+      </div>
+
+      <!-- Gambar 2: Hutan Pinus -->
+      <div class="gambar-item" data-nama="Hutan Pinus" data-pesan="Pepohonan pinus yang rimbun, tempat bersantai dan bernafas lega.">
+        <svg viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg">
+          <rect width="200" height="140" fill="#d9e8cf" rx="12" />
